@@ -1,5 +1,13 @@
 # Journal
 
+## 2026-12-25 — Port the Lux Visual Systems subtract pass
+
+- Changed: both Swiss skills gain "Subtract before you finish" and the label rule; components.md is byte-identical to the canonical repositories' feat/subtract-pass branches (clickable row, skeleton, one modal, pips that name the state).
+- Verified: root suites, theme contract tests and plugin validation pass locally. Pattern checks in Chrome are recorded in the canonical journals.
+- Open: merge the canonical branches first, then this one. No version bump or release.
+- Ruled out: Hannah, Sage Instructor, Whiting, Bauer and Three Axes. None gives interface guidance.
+- Files: plugins/lux-visual-systems-*/skills, plugins/lux-visual-systems-*/CHANGELOG.md.
+
 ## 2026-10-26 — advance reviewed marketplace source to published 1.7.3
 
 - Both editions are published as 1.7.3. Advance this codex source binding to immutable open three-axes-framework-v1.7.3 at b73c4c495ac87454c6544a11f34f152f151ea6b5; retain host identity, unrelated plugins, collection versions and historical provenance.

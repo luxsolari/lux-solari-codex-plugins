@@ -12,6 +12,14 @@ versions and releases independently.
 
 ## [Unreleased]
 
+### Added
+
+- Port the upstream "Subtract before you finish" pass, clickable table row and loading skeleton.
+
+### Changed
+
+- Status pips name the state in words; the dot supports it.
+
 ## [2.3.0] — 2026-09-07
 
 - The changelog starts here. Everything up to and including 2.3.0 predates it;
