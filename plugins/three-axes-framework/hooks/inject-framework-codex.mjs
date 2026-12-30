@@ -4,12 +4,12 @@ import { existsSync, readFileSync, unlinkSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  globalProfilePath,
-  legacyGlobalProfilePath,
-  projectProfilePath,
-  resolveProfile,
+  activeProfile,
+  formatProfile,
+  hasPersistentProfile,
   sessionProfilePath,
 } from './lib/profile.mjs';
+import { reminderContext, writerContext } from './lib/setup.mjs';
 
 const pluginRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -42,13 +42,15 @@ try {
   process.exit(0);
 }
 
-const codexGlobalPath = globalProfilePath();
-const globalPath = existsSync(codexGlobalPath) ? codexGlobalPath : legacyGlobalProfilePath();
-const { values, sources } = resolveProfile(globalPath, projectProfilePath(cwd), sessionPath);
-const axisContext = Object.entries(values)
-  .map(([axis, value]) => `  ${axis}: ${value} (${sources[axis]})`)
-  .join('\n');
-const additionalContext = `${frameworkBody}\n\n## Active Profile\n\n${axisContext}`;
+const sections = [
+  frameworkBody,
+  `## Active Profile\n\n${formatProfile(activeProfile(cwd))}`,
+  writerContext(cwd),
+];
+// Resume and compact continue a session that may already have shown the
+// reminder, so only a fresh conversation asks for it.
+if (['startup', 'clear'].includes(event) && !hasPersistentProfile(cwd)) sections.push(reminderContext());
+const additionalContext = sections.join('\n\n');
 
 process.stdout.write(`${JSON.stringify({
   suppressOutput: true,

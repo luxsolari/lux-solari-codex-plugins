@@ -29,12 +29,11 @@ Generated from the pinned source checkouts with `scripts/generate_parity_ledger.
 | `hooks/inject-framework.mjs` | copied runtime |
 | `hooks/lib/__tests__/profile.test.mjs` | copied runtime |
 | `hooks/lib/profile.mjs` | copied runtime |
-| `hooks/lib/project-action.mjs` | copied runtime |
 | `hooks/lib/setup.mjs` | copied runtime |
-| `hooks/require-profile.mjs` | copied runtime |
+| `hooks/report-profile.mjs` | copied runtime |
 | `skills/three-axes-framework/SKILL.md` | copied runtime |
 | `tests/plugin-structure.test.mjs` | copied verification |
-| `tests/setup-gate.test.mjs` | copied verification |
+| `tests/onboarding.test.mjs` | copied verification |
 
 ## sage-instructor
 

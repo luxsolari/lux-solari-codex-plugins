@@ -1,5 +1,13 @@
 # Journal
 
+## 2026-12-30 — follow Three Axes 1.8.0
+
+- User asked for 1.8.0 to reach every marketplace that carries it. Bound this codex source to three-axes-framework-v1.8.0 at f13b1b2ebe107fb3632934e906b0bef0718e3b87.
+- The generic synchronizer correctly refused the release because hooks changed. Ported by hand: removed the PreToolUse gate and project-action.mjs, renamed require-profile.mjs to report-profile.mjs, and carried over the optional setup, single reminder, nearest-profile lookup and private project profiles. Kept CODEX_HOME paths, the legacy Claude global fallback, PowerShell shell selection and conversational route names. The skill's profile block conflicted and was merged by hand.
+- Verified locally on Linux/Node 22: the native Node suite, the root Python suites, plugin validation and the offline binding check. No live Codex session was run, so reminder behaviour there is unverified.
+- Open at entry creation: merge only after the framework tag and release are published and this branch's CI passes. No collection release or tag is created.
+- Files: maintenance/three-axes; plugins/three-axes-framework; docs/parity-*.md; tests/test_parity_inventory.py; tests/test_release_sync.py; CHANGELOG.md; JOURNAL.md.
+
 ## 2026-12-25 — Port the Lux Visual Systems subtract pass
 
 - Changed: both Swiss skills gain "Subtract before you finish" and the label rule; components.md is byte-identical to the canonical repositories' feat/subtract-pass branches (clickable row, skeleton, one modal, pips that name the state).
