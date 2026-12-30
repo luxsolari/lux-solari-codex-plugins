@@ -19,19 +19,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${PLUGIN_ROOT}/hooks/require-profile.mjs\"",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "PreToolUse": [
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"${PLUGIN_ROOT}/hooks/require-profile.mjs\"",
+            "command": "node \"${PLUGIN_ROOT}/hooks/report-profile.mjs\"",
             "timeout": 10
           }
         ]
